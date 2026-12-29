@@ -1,31 +1,44 @@
 public class LinkedBinaryTree<E> implements BinaryTree<E> {
 
     private Node<E> root;
+    private int size = 0;
+
+    public LinkedBinaryTree() {
+        this.root = null;
+    }
+
+    public LinkedBinaryTree(LinkedBinaryTree<E> left, E element, LinkedBinaryTree<E> right) {
+        this.root = new Node<>(left.root, element, right.root);
+    }
 
     public LinkedBinaryTree(LinkedBinaryTree<E> tree) {
         this.root = Node.copy(tree.root);
     }
 
     private static class Node<E> {
-        private final Node<E> left;
-        private E element;   // no final: setRoot y set lo cambian
-        private final Node<E> right;
-        //private final int size;
-        //boolean isRightChild;
+        Node<E> left;
+        E element;
+        Node<E> rightOrNext;
+        int size;
+        boolean isRightChild;
 
 
         Node(Node<E> left, E element, Node<E> right) {
             this.left = left;
             this.element = element;
-            this.right = right;
-            //this.size = 1 + size(left) + size(right);
+            this.rightOrNext = right;
         }
 
         static <E> Node<E> copy(Node<E> node) {
             if (node == null) {
                 return null;
             }
-            return new Node<>(copy(node.left), node.element, copy(node.right));
+
+            if (node.isRightChild) {
+                return new Node<>(copy(node.left), node.element, copy(node.rightOrNext));
+            } else {
+                return new Node<>(copy(node.left), node.element, null);
+            }
         }
     }
 
@@ -41,22 +54,28 @@ public class LinkedBinaryTree<E> implements BinaryTree<E> {
 
     @Override
     public E root() {
-        return null;
+        return this.root.element;
     }
 
     @Override
     public E setRoot(E element) {
-        return null;
+        this.root.element = element;
+        return this.root.element;
     }
 
     @Override
     public int size() {
-        return 0;
+        return this.size;
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+
+        if (this.size == 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
