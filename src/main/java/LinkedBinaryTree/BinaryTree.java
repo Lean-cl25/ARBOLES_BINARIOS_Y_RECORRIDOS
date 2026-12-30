@@ -1,3 +1,5 @@
+package LinkedBinaryTree;
+
 public interface BinaryTree<E> {
     BinaryTree<E> left();
 
